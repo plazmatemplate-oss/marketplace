@@ -1,12 +1,16 @@
 "use client";
 
 import React from "react";
-import { Tag, CheckCircle2, X, Sparkles } from "lucide-react";
+import { Tag, CheckCircle2, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import type { Coupon } from "@/lib/coupons";
 
+const getDiscountLabel = (coupon: Coupon) =>
+  coupon.discountType === "percentage" ? `${coupon.discountValue}% OFF` : `€${coupon.discountValue} OFF`;
+
 interface CouponBoxProps {
+  suggestedCoupon: Coupon | null;
   couponInput: string;
   setCouponInput: (val: string) => void;
   appliedCoupon: Coupon | null;
@@ -18,6 +22,7 @@ interface CouponBoxProps {
 }
 
 export default function CouponBox({
+  suggestedCoupon,
   couponInput,
   setCouponInput,
   appliedCoupon,
@@ -34,10 +39,10 @@ export default function CouponBox({
   };
 
   return (
-    <div className={`flex flex-col gap-3 py-3 border-t border-b border-theme-gray-100 ${className}`}>
+    <div className={`flex flex-col gap-3 py-4 border-t border-b border-theme-gray-100 ${className}`}>
       <div className="flex items-center justify-between">
-        <label className="text-[13px] font-bold text-theme-dark-blue flex items-center gap-1.5">
-          <Tag className="w-4 h-4 text-primary" />
+        <label htmlFor="coupon-code" className="text-[13px] font-bold text-theme-dark-blue flex items-center gap-1.5">
+          <Tag className="w-4 h-4 text-theme-pink" />
           <span>Promo / Coupon Code</span>
         </label>
         {appliedCoupon && (
@@ -55,12 +60,12 @@ export default function CouponBox({
               <span className="font-mono font-extrabold text-[14px] text-emerald-700 tracking-wider">
                 {appliedCoupon.code}
               </span>
-              <span className="text-[11px] font-bold bg-emerald-600 text-white px-1.5 py-0.2 rounded-sm">
-                {appliedCoupon.discountType === "percentage" ? `${appliedCoupon.discountValue}% OFF` : `€${appliedCoupon.discountValue} OFF`}
+              <span className="text-[11px] font-bold bg-emerald-600 text-white px-1.5 py-0.5 rounded-sm">
+                {getDiscountLabel(appliedCoupon)}
               </span>
             </div>
             <span className="text-[12px] text-emerald-800/80 font-medium truncate mt-0.5">
-              Saved €{discountAmount.toFixed(2)} ({appliedCoupon.description})
+              You saved €{discountAmount.toFixed(2)}
             </span>
           </div>
 
@@ -74,14 +79,40 @@ export default function CouponBox({
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          {suggestedCoupon && (
+            <button
+              type="button"
+              onClick={() => applyCoupon(suggestedCoupon.code)}
+              className="w-full group bg-white border border-theme-gray-200 hover:border-theme-pink rounded-sm p-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+            >
+              <span className="flex flex-col min-w-0">
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-mono font-extrabold text-[14px] text-theme-dark-blue tracking-wider">
+                    {suggestedCoupon.code}
+                  </span>
+                  <span className="text-[12px] font-bold text-theme-pink whitespace-nowrap">
+                    {getDiscountLabel(suggestedCoupon)}
+                  </span>
+                </span>
+                <span className="text-[12px] text-theme-gray-500 font-medium mt-0.5">
+                  {suggestedCoupon.description}
+                </span>
+              </span>
+              <span className="text-[13px] font-bold text-theme-dark-blue group-hover:text-theme-pink underline underline-offset-4 transition-colors shrink-0">
+                Use code
+              </span>
+            </button>
+          )}
+
           <div className="flex gap-2">
             <Input
+              id="coupon-code"
               type="text"
               value={couponInput}
               onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-              placeholder="e.g. PLAZMA50"
-              className="bg-white border-theme-gray-200 h-10 text-[13px] font-mono tracking-wider uppercase rounded-sm flex-1 focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary"
+              placeholder="Enter coupon code"
+              className="bg-white border-theme-gray-200 h-10 text-[13px] font-mono tracking-wider uppercase placeholder:font-sans placeholder:normal-case placeholder:tracking-normal rounded-sm flex-1 focus-visible:ring-1 focus-visible:ring-primary focus-visible:border-primary"
             />
             <Button
               type="submit"
@@ -97,22 +128,6 @@ export default function CouponBox({
               {errorMsg}
             </p>
           )}
-
-          {/* Available Coupon Chips */}
-          <div className="flex items-center gap-1.5 flex-wrap pt-1">
-            <span className="text-[11px] text-theme-gray-500 font-medium">Use Code:</span>
-            <button
-              type="button"
-              onClick={() => {
-                setCouponInput("PLAZMA50");
-                applyCoupon("PLAZMA50");
-              }}
-              className="inline-flex items-center gap-1 text-[11px] font-mono font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-300/70 px-2 py-0.5 rounded transition-all cursor-pointer shadow-xs active:scale-95"
-            >
-              <Sparkles className="w-3 h-3 text-amber-500" />
-              PLAZMA50 (50% OFF)
-            </button>
-          </div>
         </form>
       )}
     </div>

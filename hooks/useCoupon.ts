@@ -1,12 +1,18 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { validateCoupon, Coupon, ValidationResult } from "@/lib/coupons";
+import { FEATURED_COUPON, validateCoupon, CartTotals, Coupon, ValidationResult } from "@/lib/coupons";
 import { toast } from "@/lib/toast";
 
 const STORAGE_KEY = "plazma_applied_coupon";
 
-export function useCoupon(subtotal: number) {
+// The coupon is kept between cart and checkout; call this once an order is placed
+// so it is not applied to the next purchase.
+export function clearSavedCoupon() {
+  sessionStorage.removeItem(STORAGE_KEY);
+}
+
+export function useCoupon({ subtotal, themeSubtotal }: CartTotals) {
   const [couponInput, setCouponInput] = useState<string>("");
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
   const [discountAmount, setDiscountAmount] = useState<number>(0);
@@ -17,7 +23,7 @@ export function useCoupon(subtotal: number) {
     if (typeof window !== "undefined") {
       const savedCode = sessionStorage.getItem(STORAGE_KEY);
       if (savedCode && subtotal > 0) {
-        const res = validateCoupon(savedCode, subtotal);
+        const res = validateCoupon(savedCode, { subtotal, themeSubtotal });
         if (res.valid && res.coupon) {
           setAppliedCoupon(res.coupon);
           setCouponInput(res.coupon.code);
@@ -27,12 +33,12 @@ export function useCoupon(subtotal: number) {
         }
       }
     }
-  }, [subtotal]);
+  }, [subtotal, themeSubtotal]);
 
   // Recalculate discount when subtotal updates
   useEffect(() => {
     if (appliedCoupon && subtotal > 0) {
-      const res = validateCoupon(appliedCoupon.code, subtotal);
+      const res = validateCoupon(appliedCoupon.code, { subtotal, themeSubtotal });
       if (res.valid) {
         setDiscountAmount(res.discountAmount);
       } else {
@@ -43,13 +49,13 @@ export function useCoupon(subtotal: number) {
         }
       }
     }
-  }, [subtotal, appliedCoupon]);
+  }, [subtotal, themeSubtotal, appliedCoupon]);
 
   const applyCoupon = useCallback((codeToApply?: string) => {
     const code = (codeToApply || couponInput).trim();
     setErrorMsg(null);
 
-    const result: ValidationResult = validateCoupon(code, subtotal);
+    const result: ValidationResult = validateCoupon(code, { subtotal, themeSubtotal });
 
     if (!result.valid) {
       setErrorMsg(result.message);
@@ -68,7 +74,7 @@ export function useCoupon(subtotal: number) {
       return true;
     }
     return false;
-  }, [couponInput, subtotal]);
+  }, [couponInput, subtotal, themeSubtotal]);
 
   const removeCoupon = useCallback(() => {
     setAppliedCoupon(null);
@@ -81,9 +87,15 @@ export function useCoupon(subtotal: number) {
     toast.info("Coupon code removed.");
   }, []);
 
-  const finalTotal = Math.max(0, subtotal - discountAmount);
+  const finalTotal = Math.max(0, Math.round((subtotal - discountAmount) * 100) / 100);
+
+  // Only offer the coupon when it works for this cart (e.g. not for modules only)
+  const suggestedCoupon = validateCoupon(FEATURED_COUPON.code, { subtotal, themeSubtotal }).valid
+    ? FEATURED_COUPON
+    : null;
 
   return {
+    suggestedCoupon,
     couponInput,
     setCouponInput,
     appliedCoupon,

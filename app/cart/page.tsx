@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useCart, useAddToCart, useUpdateCartItem, useRemoveFromCart } from "@/hooks/useCart";
 import { useCoupon } from "@/hooks/useCoupon";
 import CouponBox from "@/components/common/CouponBox";
+import { getCartTotals } from "@/lib/coupons";
 import { getImageUrl } from "@/lib/utils";
 import { toast } from "@/lib/toast";
 import type { CartItem } from "@/types/api";
@@ -49,13 +50,9 @@ export default function CartPage() {
     }
   };
 
-  const subtotal = rawItems.reduce((acc: number, item: CartItem) => {
-    const prod = typeof item.book === "object" ? item.book : typeof item.product === "object" ? item.product : null;
-    const price = typeof prod?.price === "number" ? prod.price : 0;
-    return acc + price * (item.quantity || 1);
-  }, 0);
-
-  const couponProps = useCoupon(subtotal);
+  const cartTotals = getCartTotals(rawItems);
+  const { subtotal } = cartTotals;
+  const couponProps = useCoupon(cartTotals);
 
   return (
     <div className="bg-white min-h-screen">

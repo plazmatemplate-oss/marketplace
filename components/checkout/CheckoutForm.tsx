@@ -10,12 +10,13 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { useUserProfile } from '@/hooks/useAuth';
 import { useCart } from '@/hooks/useCart';
-import { useCoupon } from '@/hooks/useCoupon';
+import { clearSavedCoupon } from '@/hooks/useCoupon';
 import { useCreateOrder } from '@/hooks/useOrders';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/lib/toast';
 import { createRazorpayOrderApi, verifyRazorpayPaymentApi, loadRazorpayScript } from '@/services/paymentService';
 import { Loader2 } from 'lucide-react';
+import type { Coupon } from '@/lib/coupons';
 import type { CartItem } from '@/types/api';
 
 const checkoutSchema = z.object({
@@ -27,7 +28,12 @@ const checkoutSchema = z.object({
 
 type CheckoutFormValues = z.infer<typeof checkoutSchema>;
 
-export default function CheckoutForm() {
+interface CheckoutFormProps {
+  appliedCoupon: Coupon | null;
+  finalTotal: number;
+}
+
+export default function CheckoutForm({ appliedCoupon, finalTotal }: CheckoutFormProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
   const { data: userProfile } = useUserProfile();
@@ -36,13 +42,7 @@ export default function CheckoutForm() {
   const [isProcessing, setIsProcessing] = useState(false);
 
   const rawItems: CartItem[] = cart?.cartItems || cart?.items || [];
-  const subtotal = rawItems.reduce((acc: number, item: CartItem) => {
-    const prod = typeof item.book === "object" ? item.book : typeof item.product === "object" ? item.product : null;
-    const price = typeof prod?.price === "number" ? prod.price : 0;
-    return acc + price * (item.quantity || 1);
-  }, 0);
-
-  const { appliedCoupon, finalTotal } = useCoupon(subtotal);
+  const isFreeOrder = finalTotal === 0;
 
   const { register, handleSubmit, setValue, formState: { errors } } = useForm<CheckoutFormValues>({
     resolver: zodResolver(checkoutSchema),
@@ -92,17 +92,33 @@ export default function CheckoutForm() {
         firstName: data.firstName,
         lastName: data.lastName,
         email: data.email,
-        paymentMethod: "Razorpay",
+        paymentMethod: isFreeOrder ? "Free" : "Razorpay",
         totalPrice: finalTotal,
         couponCode: appliedCoupon?.code || undefined,
       };
 
       const createdOrder: any = await createOrderMutation.mutateAsync(orderPayload as any);
       const createdOrderId = createdOrder?._id;
+
+      // Free orders are completed by the server, there is nothing to pay
+      if (createdOrder?.isPaid) {
+        clearSavedCoupon();
+        queryClient.invalidateQueries({ queryKey: ["cart"] });
+        toast.success("Your free order has been placed successfully!");
+        router.push(`/order-confirmation?orderId=${createdOrderId}`);
+        return;
+      }
+      if (isFreeOrder) {
+        throw new Error("We could not complete your free order. Please refresh your cart and try again.");
+      }
+
+      // The server prices the order, so charge its total
+      const amountToPay = createdOrder?.totalPrice ?? finalTotal;
+
       // Step 2: Create Razorpay Order API call with createdOrderId as receipt
       // POST /payment/razorpay-order
       const razorpayOrder = await createRazorpayOrderApi({
-        amount: finalTotal,
+        amount: amountToPay,
         currency: "EUR",
         receipt: createdOrderId || "1",
       });
@@ -115,7 +131,7 @@ export default function CheckoutForm() {
 
       const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
       const razorpayOrderId = razorpayOrder?.id;
-      const razorpayAmount = razorpayOrder?.amount || Math.round(finalTotal * 100);
+      const razorpayAmount = razorpayOrder?.amount || Math.round(amountToPay * 100);
 
       const options = {
         key: razorpayKey,
@@ -142,6 +158,7 @@ export default function CheckoutForm() {
               orderId: createdOrderId || response.razorpay_order_id,
             });
 
+            clearSavedCoupon();
             queryClient.invalidateQueries({ queryKey: ["cart"] });
             toast.success("Payment verified and order placed successfully!");
             router.push(`/order-confirmation?orderId=${createdOrderId}`);
@@ -204,7 +221,9 @@ export default function CheckoutForm() {
         <h2 className="text-[18px] font-bold text-theme-dark-blue mb-4 pb-2 border-b border-theme-gray-100">2. Payment Method</h2>
         <div className="bg-theme-gray-50 border border-theme-gray-200 p-4 rounded-sm flex items-center gap-3">
           <input type="radio" checked readOnly className="w-4 h-4 text-primary accent-primary" />
-          <span className="text-[14.5px] font-semibold text-theme-gray-800">Pay with Razorpay</span>
+          <span className="text-[14.5px] font-semibold text-theme-gray-800">
+            {isFreeOrder ? "Free order - no payment required" : "Pay with Razorpay"}
+          </span>
         </div>
       </section>
 
@@ -219,6 +238,8 @@ export default function CheckoutForm() {
             <Loader2 className="w-4 h-4 animate-spin" />
             Processing...
           </>
+        ) : isFreeOrder ? (
+          "Place Free Order"
         ) : (
           `Pay €${finalTotal.toFixed(2)} with Razorpay`
         )}

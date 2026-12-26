@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Copy, Check, Sparkles, ArrowRight, Percent } from 'lucide-react';
 import { toast } from '@/components/ui/sonner';
+import { FEATURED_COUPON } from '@/lib/coupons';
 
 interface CouponDiscountBannerProps {
   code?: string;
@@ -11,8 +12,8 @@ interface CouponDiscountBannerProps {
 }
 
 export default function CouponDiscountBanner({
-  code = "PLAZMA50",
-  discountText = "50% OFF"
+  code = FEATURED_COUPON.code,
+  discountText = "100% FREE"
 }: CouponDiscountBannerProps) {
   const [copied, setCopied] = useState(false);
 
@@ -41,11 +42,11 @@ export default function CouponDiscountBanner({
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              Get <span className="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 bg-clip-text text-transparent">{discountText}</span> On Any Theme Purchase!
+              Get Any Plazma Theme <span className="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 bg-clip-text text-transparent">{discountText}</span>
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-              Elevate your e-commerce store with our premium PrestaShop themes. Apply our free coupon code during checkout to get an instant 50% discount on your order.
+              Elevate your e-commerce store with our premium PrestaShop themes. Apply our free coupon code during checkout and get any theme at no cost.
             </p>
           </div>
 
@@ -53,17 +54,17 @@ export default function CouponDiscountBanner({
           <div className="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto shrink-0 justify-center">
             
             {/* Ticket Box */}
-            <div className="relative group bg-slate-900/90 border-2 border-dashed border-pink-500/50 hover:border-pink-400 rounded-xl p-4 flex items-center gap-4 transition-all duration-300 shadow-lg hover:shadow-pink-500/10 w-full sm:w-auto">
+            <div className="relative group bg-slate-900/90 border-2 border-dashed border-pink-500/50 hover:border-pink-400 rounded-xl p-3 sm:p-4 flex items-center gap-2 sm:gap-4 transition-all duration-300 shadow-lg hover:shadow-pink-500/10 w-full sm:w-auto">
               
-              <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white shrink-0 shadow-md">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center text-white shrink-0 shadow-md">
                 <Percent className="w-6 h-6" />
               </div>
 
-              <div className="flex flex-col text-left pr-2">
+              <div className="flex flex-col text-left sm:pr-2">
                 <span className="text-[11px] uppercase tracking-wider text-slate-400 font-bold">
                   Free Coupon Code
                 </span>
-                <span className="font-mono font-extrabold text-xl sm:text-2xl text-amber-300 tracking-wider">
+                <span className="font-mono font-extrabold text-lg sm:text-2xl text-amber-300 tracking-wider">
                   {code}
                 </span>
               </div>
@@ -92,7 +93,7 @@ export default function CouponDiscountBanner({
               href="/best-sales"
               className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-pink-600/30 hover:shadow-pink-600/50 transition-all duration-200 active:scale-95 w-full sm:w-auto text-center whitespace-nowrap"
             >
-              <span>Shop Themes Now</span>
+              <span>Get Free Themes</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
 

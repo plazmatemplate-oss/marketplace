@@ -12,6 +12,7 @@ export interface CreateOrderPayload {
   email: string;
   paymentMethod: string;
   totalPrice: number;
+  couponCode?: string;
 }
 
 export interface Order {

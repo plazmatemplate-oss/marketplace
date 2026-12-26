@@ -9,6 +9,7 @@ import { useCart } from "@/hooks/useCart";
 import { useUserProfile } from "@/hooks/useAuth";
 import { useCoupon } from "@/hooks/useCoupon";
 import CouponBox from "@/components/common/CouponBox";
+import { getCartTotals } from "@/lib/coupons";
 import { getImageUrl } from "@/lib/utils";
 import type { CartItem } from "@/types/api";
 import { ShoppingBag, Loader2 } from "lucide-react";
@@ -20,13 +21,9 @@ export default function CheckoutContent() {
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
   const rawItems: CartItem[] = cart?.cartItems || cart?.items || [];
 
-  const subtotal = rawItems.reduce((acc: number, item: CartItem) => {
-    const prod = typeof item.book === "object" ? item.book : typeof item.product === "object" ? item.product : null;
-    const price = typeof prod?.price === "number" ? prod.price : 0;
-    return acc + price * (item.quantity || 1);
-  }, 0);
-
-  const couponProps = useCoupon(subtotal);
+  const cartTotals = getCartTotals(rawItems);
+  const { subtotal } = cartTotals;
+  const couponProps = useCoupon(cartTotals);
 
   if (!token) {
     return (
@@ -144,7 +141,7 @@ export default function CheckoutContent() {
       {/* Main Column: Checkout Form & User Details */}
       <div className="w-full lg:w-2/3">
         <div className="bg-white p-6 sm:p-8 shadow-sm border border-theme-gray-100 rounded-lg">
-          <CheckoutForm />
+          <CheckoutForm appliedCoupon={couponProps.appliedCoupon} finalTotal={couponProps.finalTotal} />
         </div>
 
         <div className="mt-6">
