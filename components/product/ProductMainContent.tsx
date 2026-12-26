@@ -11,34 +11,35 @@ import type { Product } from "@/types/api";
 import { getImageUrl } from "@/lib/utils";
 import { HTMLViewer } from "../common/HTMLView";
 import { useProductReviews } from "@/hooks/useProducts";
+import { isThemeProduct } from "@/lib/coupons";
 
 const ReviewDialog = dynamic(() => import("./ReviewDialog"), { ssr: false });
 
 const PRODUCT_FEATURES = [
-  { img: "/images/features/google-fonts.png", title: "Google Fonts", desc: "All layouts created with differnt google fonts to make website more beautiful, fast, and open through great typography." },
-  { img: "/images/features/psd-files.png", title: "PSD Files Included", desc: "We provide layered organized psd files for all layouts (for those who want to photoshop)." },
-  { img: "/images/features/rtl-support.png", title: "RTL Support", desc: "RTL support means you can spot 'right to left' languages. This ensures that your site can cater to readers from all around the globe." },
-  { img: "/images/features/multi-store.png", title: "Multi Store Ready", desc: "Prestashop multistore features enable with this theme to manage multiple online store with one admin panel." },
-  { img: "/images/features/multi-language.png", title: "Multi Language", desc: "This theme is compatible with all language and currency provide by prestashop which help to sale your product worldwide." },
-  { img: "/images/features/child-theme.png", title: "Child Theme Support", desc: "To make transferring your settings even easier with child theme support! These make it easier to switch themes, upgrade and more." },
-  { img: "/images/features/responsive-design.png", title: "100% Responsive Design", desc: "This theme is fully responsive. Tested on real devices iOS, Android & Windows based." },
-  { img: "/images/features/seo-optimization.png", title: "SEO Optimization", desc: "SEO optimized sites helps you to increase the visibility of your website when people search for products or services." },
-  { img: "/images/features/ajax-cart.png", title: "Ajax Cart", desc: "This feature helps to add and remove products directly into the cart from any page using Ajax operations." },
-  { img: "/images/features/ajax-quickview.png", title: "Ajax Quickview", desc: "This feature allows customers to see product details on popup window with ajax from any product list page." },
-  { img: "/images/features/ajax-wishlist-compare.png", title: "ajax wishlist & compare", desc: "wishlist feature helps you to mark product as favourite for future buy and compare feature will help you to compare different products feature." },
-  { img: "/images/features/ajax-product-filter.png", title: "Ajax product filter", desc: "this module is display on category page to filter products with different criteria without page refresh." },
-  { img: "/images/features/cms.png", title: "Content Management System", desc: "it refers to the software platform that allows users to create, manage, and publish content on their online store, which is primarily focused on e-commerce functionalities within the PrestaShop framework." },
-  { img: "/images/features/product-comments.png", title: "Product Comment Module", desc: "Product comment module is display review for your products given by your customers." },
-  { img: "/images/features/blog.png", title: "Blog Module", desc: "We provide blog module to create post for your store." },
-  { img: "/images/features/countdown-timer.png", title: "Count Down Timer", desc: "Product offer count down timer module will help you to set discount for specific time which display on frontend with timer." },
-  { img: "/images/features/product-tabs.png", title: "Product Tab", desc: "Display details description about product and features on product page using click on different tab." },
-  { img: "/images/features/product-zoom.png", title: "Product Zoom", desc: "Product image zoom feature allows you to facilitate users in magnifying product images to get a clear picture of the store item of their interest." },
-  { img: "/images/features/lazy-load.png", title: "Lazy Load", desc: "Lazy load is a technique that defers loading of non-critical resources at page load time which help us to improve store performance." },
-  { img: "/images/features/cms-banner.png", title: "Custom CMS Banner", desc: "Custom banners provide an easy way to display your content very amazing on your website." },
-  { img: "/images/features/product-grid-list.png", title: "Product Grid/List", desc: "Product Gris/List allows you to changes product view from grid to list and list to grid view." },
-  { img: "/images/features/online-chat.png", title: "Online Chat", desc: "It allows you to live chat with website visitors, monitor site traffic, and analyze visitors web activities" },
-  { img: "/images/features/newsletter-popup.png", title: "Newsletter Popup", desc: "Using this module you can attract new subscribers and retain them with a discount on their next purchase." },
-  { img: "/images/features/eu-cookie-law.png", title: "EU Cookie Law", desc: "EU cookie law module allows you to elegantly inform users that your site uses cookies through an elegant notification at bottom of your site." }
+  { img: "/images/features/google-fonts.png", title: "Google Fonts", desc: "Layouts use Google Fonts, so your text looks good and loads quickly." },
+  { img: "/images/features/psd-files.png", title: "PSD Files Included", desc: "We provide organized, layered PSD files for all layouts if you want to edit the design in Photoshop." },
+  { img: "/images/features/rtl-support.png", title: "RTL Support", desc: "The theme supports right-to-left languages, so your store can serve readers around the world." },
+  { img: "/images/features/multi-store.png", title: "Multi Store Ready", desc: "Works with the PrestaShop multistore feature, so you can manage several stores from one admin panel." },
+  { img: "/images/features/multi-language.png", title: "Multi Language", desc: "Compatible with the languages and currencies PrestaShop provides, which helps you sell worldwide." },
+  { img: "/images/features/child-theme.png", title: "Child Theme Support", desc: "Keep your changes in a child theme, so it is easier to update the theme and add your own code." },
+  { img: "/images/features/responsive-design.png", title: "100% Responsive Design", desc: "The theme is fully responsive and tested on iOS, Android and Windows devices." },
+  { img: "/images/features/seo-optimization.png", title: "SEO Optimization", desc: "An SEO-friendly structure helps people find your store when they search for your products." },
+  { img: "/images/features/ajax-cart.png", title: "Ajax Cart", desc: "Customers can add and remove products from the cart on any page without reloading." },
+  { img: "/images/features/ajax-quickview.png", title: "Ajax Quickview", desc: "Customers can see product details in a popup from any product list page." },
+  { img: "/images/features/ajax-wishlist-compare.png", title: "Ajax Wishlist & Compare", desc: "Customers can save products to a wishlist and compare the features of different products." },
+  { img: "/images/features/ajax-product-filter.png", title: "Ajax Product Filter", desc: "Customers can filter products on category pages by different criteria without reloading the page." },
+  { img: "/images/features/cms.png", title: "Content Management System", desc: "Create, manage and publish your store's pages with the PrestaShop content management system." },
+  { img: "/images/features/product-comments.png", title: "Product Comment Module", desc: "Shows the reviews your customers write about your products." },
+  { img: "/images/features/blog.png", title: "Blog Module", desc: "Includes a blog module, so you can publish posts for your store." },
+  { img: "/images/features/countdown-timer.png", title: "Countdown Timer", desc: "Set a discount for a limited time and show a countdown on the product offer." },
+  { img: "/images/features/product-tabs.png", title: "Product Tabs", desc: "Shows the product description and features in separate tabs on the product page." },
+  { img: "/images/features/product-zoom.png", title: "Product Zoom", desc: "Customers can zoom in on product images to see the details." },
+  { img: "/images/features/lazy-load.png", title: "Lazy Load", desc: "Images load only when they are needed, which makes your store faster." },
+  { img: "/images/features/cms-banner.png", title: "Custom CMS Banner", desc: "Show your content and offers with custom banners." },
+  { img: "/images/features/product-grid-list.png", title: "Product Grid/List", desc: "Customers can switch between grid and list view on product pages." },
+  { img: "/images/features/online-chat.png", title: "Online Chat", desc: "Chat live with visitors while they browse your store." },
+  { img: "/images/features/newsletter-popup.png", title: "Newsletter Popup", desc: "Collect newsletter subscribers with a popup, and offer them a discount on their next purchase." },
+  { img: "/images/features/eu-cookie-law.png", title: "EU Cookie Law", desc: "Tell visitors that your store uses cookies with a clear notice at the bottom of the page." }
 ];
 
 export default function ProductMainContent({
@@ -159,44 +160,49 @@ export default function ProductMainContent({
               </>
             )}
 
-            <h3 className="mb-4 text-[18px] font-bold text-theme-gray-900">
-              Features
-            </h3>
+            {/* These features describe themes, not modules */}
+            {isThemeProduct(product) && (
+              <>
+                <h3 className="mb-4 text-[18px] font-bold text-theme-gray-900">
+                  Features
+                </h3>
 
-            <div className="mb-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {displayedFeatures.map((feat, idx) => (
-                <div
-                  key={idx}
-                  className="flex flex-col items-center rounded-xl border border-theme-gray-200 p-6 text-center transition-shadow hover:shadow-md bg-white"
-                >
-                  <Image
-                    src={feat.img}
-                    alt={feat.title}
-                    width={80}
-                    height={80}
-                    unoptimized
-                    className="mb-5 h-20 w-20 object-contain"
-                  />
-                  <h4 className="mb-2 text-[15px] font-bold text-theme-gray-700">
-                    {feat.title}
-                  </h4>
-                  <p className="text-[13px] leading-relaxed text-theme-gray-500 line-clamp-3">
-                    {feat.desc}
-                  </p>
+                <div className="mb-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                  {displayedFeatures.map((feat, idx) => (
+                    <div
+                      key={idx}
+                      className="flex flex-col items-center rounded-xl border border-theme-gray-200 p-6 text-center transition-shadow hover:shadow-md bg-white"
+                    >
+                      <Image
+                        src={feat.img}
+                        alt={feat.title}
+                        width={80}
+                        height={80}
+                        unoptimized
+                        className="mb-5 h-20 w-20 object-contain"
+                      />
+                      <h4 className="mb-2 text-[15px] font-bold text-theme-gray-700">
+                        {feat.title}
+                      </h4>
+                      <p className="text-[13px] leading-relaxed text-theme-gray-500 line-clamp-3">
+                        {feat.desc}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
 
-            {PRODUCT_FEATURES.length > 12 && (
-              <div className="mb-12 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => setShowAllFeatures(!showAllFeatures)}
-                  className="rounded bg-(image:--theme-background-gradiant) px-6 py-2.5 text-[14px] font-bold text-white shadow-sm transition-opacity hover:opacity-90 cursor-pointer"
-                >
-                  {showAllFeatures ? "View Less" : "View More"}
-                </button>
-              </div>
+                {PRODUCT_FEATURES.length > 12 && (
+                  <div className="mb-12 flex justify-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowAllFeatures(!showAllFeatures)}
+                      className="rounded bg-(image:--theme-background-gradiant) px-6 py-2.5 text-[14px] font-bold text-white shadow-sm transition-opacity hover:opacity-90 cursor-pointer"
+                    >
+                      {showAllFeatures ? "View Less" : "View More"}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
 
             <Card className="p-6 md:p-8">

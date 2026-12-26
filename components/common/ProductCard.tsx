@@ -120,7 +120,7 @@ export default function ProductCard({
             </div>
 
             <div className="flex flex-col items-end justify-end min-h-8.5">
-              {oldPrice && <span className="text-theme-gray-400 line-through text-xs mb-0.5">{oldPrice}</span>}
+              {oldPrice && oldPrice !== price && <span className="text-theme-gray-400 line-through text-xs mb-0.5">{oldPrice}</span>}
               <span className="text-theme-gray-900 font-bold text-[19px] leading-none">{price}</span>
             </div>
           </div>

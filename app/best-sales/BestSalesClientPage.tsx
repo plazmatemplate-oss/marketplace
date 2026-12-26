@@ -58,14 +58,14 @@ export default function BestSalesClientPage() {
       <div className="page-overlap-container-tall">
         <div className="mb-8 text-center md:text-left">
           <SectionTitle
-            title="Best Sales"
+            title="Best Selling PrestaShop Themes"
             align="left"
             as="h1"
             uppercase={false}
             className="items-start! hidden md:flex"
           />
           <SectionTitle
-            title="Best Sales"
+            title="Best Selling PrestaShop Themes"
             align="center"
             as="h1"
             uppercase={false}
@@ -77,11 +77,11 @@ export default function BestSalesClientPage() {
           {isLoading ? (
             <div className="py-16 flex flex-col justify-center items-center gap-3">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
-              <span className="text-theme-gray-500 font-medium text-sm">Loading best sales...</span>
+              <span className="text-theme-gray-500 font-medium text-sm">Loading best sellers...</span>
             </div>
           ) : products.length === 0 ? (
             <div className="py-16 text-center text-theme-gray-500 font-medium">
-              No products found in Best Sales.
+              No products found.
             </div>
           ) : (
             <>
@@ -124,7 +124,7 @@ export default function BestSalesClientPage() {
                     Load More
                   </button>
                 ) : (
-                  <p className="text-xs text-theme-gray-400 font-medium">You&apos;ve reached the end of Best Sales</p>
+                  <p className="text-xs text-theme-gray-400 font-medium">You&apos;ve reached the end of the list</p>
                 )}
               </div>
             </>

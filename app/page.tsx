@@ -6,14 +6,15 @@ import CouponDiscountBanner from "@/components/sections/CouponDiscountBanner";
 import UltimateShowcases from "@/components/sections/UltimateShowcases";
 import PromoBanner from "@/components/sections/PromoBanner";
 import ProductGridSection from "@/components/common/ProductGridSection";
+import { FEATURED_COUPON } from "@/lib/coupons";
 
 const TrustedExcellence = dynamic(() => import("@/components/sections/TrustedExcellence"));
 const SupportBanner = dynamic(() => import("@/components/sections/SupportBanner"));
 
 export const metadata: Metadata = {
-  title: "Home | Plazma Themes",
-  description: "Discover the best PrestaShop templates and modules to elevate your e-commerce store with Plazma Themes.",
-  keywords: ["home", "Plazma Themes", "PrestaShop templates", "e-commerce modules", "premium themes"],
+  title: "Free PrestaShop Themes & Templates | Plazma Themes",
+  description: `Get 249+ free PrestaShop themes and templates with coupon code ${FEATURED_COUPON.code}. Responsive designs for fashion, food, furniture, electronics and more.`,
+  keywords: ["free PrestaShop themes", "free PrestaShop templates", "PrestaShop themes", "PrestaShop templates", "responsive PrestaShop theme"],
   alternates: {
     canonical: "/",
   },
@@ -33,8 +34,8 @@ export default function Home() {
       <PromoBanner />
       
       <ProductGridSection 
-        title="Plazma Themes Best Selling Templates"
-        subtitle="Unlock the power of top-performing templates with Plazma Themes. Crafted for excellence, these best sellers combine style, functionality, and high performance to elevate your online store."
+        title="Best Selling PrestaShop Themes"
+        subtitle="Our most popular PrestaShop templates. Pick a responsive design, preview the live demo and get it free with our coupon code."
         rows={2}
         pageSize={16}
         categoryFilter="watch-store"
@@ -43,17 +44,17 @@ export default function Home() {
       />
       
       <ProductGridSection 
-        title="Upgrade Your Store with These PrestaShop Modules"
-        subtitle="Enhance your online store with essential modules that streamline operations and boost sales. Discover powerful tools to elevate your PrestaShop experience."
+        title="PrestaShop Modules for Your Store"
+        subtitle="Add new features to your online store with modules such as Ajax search, category product sliders and custom links."
         rows={1}
         pageSize={10}
         categoryFilter="custom-modules"
-        viewMoreLink='/custom-modules'
+        viewMoreLink='/modules'
       />
       
       <ProductGridSection 
-        title="Exquisite Design and Layout Masterpieces"
-        subtitle="Unveil stunning designs and flawless layouts crafted for elegance and functionality. Transform your site with premium design solutions that captivate and engage your audience."
+        title="Free MegaShop PrestaShop Themes"
+        subtitle="Multipurpose PrestaShop themes for large online stores with many products and categories."
         rows={1}
         pageSize={8}
         categoryFilter="megashop-themes"
@@ -64,12 +65,12 @@ export default function Home() {
       <TrustedExcellence />
 
       <ProductGridSection 
-        title="Ultimate Price Drops on Best Deals"
-        subtitle="Take advantage of unbeatable price cuts on our top products. Grab the best deals before they're gone and save big on high-quality items!"
+        title="Free Fashion & Shoes PrestaShop Themes"
+        subtitle="Responsive designs for clothing, footwear, watch and accessory stores."
         rows={1}
         pageSize={8}
         categoryFilter="fashion-shoes"
-        viewMoreLink="/prices-drop"
+        viewMoreLink="/fashion-shoes"
         isPadding={false}
       />
       

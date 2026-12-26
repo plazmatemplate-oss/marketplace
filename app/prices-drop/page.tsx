@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import PricesDropClientPage from "./PricesDropClientPage";
 
 export const metadata: Metadata = {
-  title: "Price Drops | Plazma Themes",
-  description: "Browse discounted themes and modules at Plazma Themes.",
-  keywords: ["price drops", "discounted themes", "sale templates", "plazma themes"],
+  title: "All PrestaShop Themes & Modules | Plazma Themes",
+  description: "Browse all PrestaShop themes, templates and modules from Plazma Themes, with live demos and responsive designs.",
+  keywords: ["PrestaShop themes", "PrestaShop templates", "PrestaShop modules", "PrestaShop themes and modules"],
   alternates: {
     canonical: "/prices-drop",
   },

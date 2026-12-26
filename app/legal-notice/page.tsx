@@ -4,7 +4,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Legal Notice | Plazma Themes',
-  description: 'Legal information and notices for Plazma Themes.',
+  description: 'Legal notice for Plazma Themes, including website credits and information about our PrestaShop themes, templates and modules.',
   keywords: ['legal notice', 'legal information', 'Plazma Themes legal'],
   alternates: {
     canonical: '/legal-notice',
@@ -51,7 +51,7 @@ export default function LegalNoticePage() {
                       Concept and production:
                     </p>
                     <p className="text-[14.5px] text-theme-gray-600 leading-relaxed">
-                      This online store is powered by{' '}
+                      This website is created and run by Plazma Themes. We offer themes, templates and modules for{' '}
                       <Link
                         href="https://www.prestashop.com/"
                         target="_blank"
@@ -60,8 +60,8 @@ export default function LegalNoticePage() {
                       >
                         PrestaShop
                       </Link>
-                      , a leading eCommerce platform designed to provide a seamless shopping
-                      experience. For expert insights, tips, and the latest news on online selling
+                      , an open-source eCommerce platform. PrestaShop is a trademark of its
+                      owner. For expert insights, tips, and the latest news on online selling
                       and eCommerce website management, visit the official{' '}
                       <Link
                         href="https://prestashop.com/blog/"
@@ -69,8 +69,9 @@ export default function LegalNoticePage() {
                         rel="noopener noreferrer"
                         className="text-primary font-medium hover:underline"
                       >
-                        PrestaShop blog.
+                        PrestaShop blog
                       </Link>
+                      .
                     </p>
                   </div>
                 </div>

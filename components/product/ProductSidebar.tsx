@@ -10,6 +10,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import type { Product } from "@/types/api";
 import { useAddToCart } from "@/hooks/useCart";
 import { useProducts } from "@/hooks/useProducts";
+import { FEATURED_COUPON, isThemeProduct } from "@/lib/coupons";
 import { getImageUrl } from "@/lib/utils";
 import { toast } from "@/lib/toast";
 
@@ -18,10 +19,10 @@ const TAGS = [
   "Mobile Store",
   "Laptop Store",
   "Electronics & Computers",
-  "Kid's Fashion",
+  "Kids Fashion",
   "Audio Store",
   "Computer Store",
-  "Bakery shop",
+  "Bakery Shop",
   "Organic Food",
   "Furniture Themes",
   "Coffee Shop",
@@ -35,22 +36,33 @@ const TAGS = [
   "Women's Fashion",
   "Health Care",
   "Purse & Bag Shop",
-  "Campaign & Travel",
+  "Camping & Travel",
   "Medical Store",
   "Plant Store",
   "Food",
-  "Futurist Themes",
+  "Futuristic Themes",
   "Shop",
   "Homemade Shop",
-  "Toy shop",
+  "Toy Shop",
 ];
 
 const features = [
-  "6 months support from plazma themes",
+  "6 months support from Plazma Themes",
   "Future updates",
-  "Documantation included",
-  "Theme Package with demo images",
+  "Documentation included",
 ];
+
+const THEME_PACKAGE_FEATURE = "Theme package with demo images";
+
+// UTC keeps the server and the browser on the same day.
+const formatDate = (date?: string | number) =>
+  date
+    ? new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
+    : undefined;
+
+// Existing products have no createdAt, but the first 8 characters of a MongoDB id hold its creation time in seconds.
+const getPublicationDate = (product?: Product) =>
+  formatDate(product?.createdAt || (product?._id ? parseInt(product._id.slice(0, 8), 16) * 1000 : undefined));
 
 interface ProductSidebarProps {
   product?: Product;
@@ -63,6 +75,9 @@ export default function ProductSidebar({ product }: Readonly<ProductSidebarProps
   const categorySlug = typeof product?.category === "object"
     ? product.category.slug || product.category._id
     : product?.category;
+
+  // The featured coupon works on themes only.
+  const isTheme = isThemeProduct(product);
 
   const subcategorySlug = typeof product?.subcategory === "object"
     ? product.subcategory.slug || product.subcategory._id
@@ -82,6 +97,9 @@ export default function ProductSidebar({ product }: Readonly<ProductSidebarProps
   const priceDisplay = product?.price !== undefined
     ? (typeof product.price === "number" ? `€${product.price.toFixed(2)}` : product.price)
     : MOCK_PRODUCT_DETAIL.price;
+
+  const publicationDate = getPublicationDate(product);
+  const lastUpdate = formatDate(product?.updatedAt) || publicationDate;
 
   const ratingVal = product?.rating ?? MOCK_PRODUCT_DETAIL.rating;
 
@@ -122,8 +140,14 @@ export default function ProductSidebar({ product }: Readonly<ProductSidebarProps
           </div>
         </CardHeader>
         <CardContent className="pt-6">
+          {isTheme && (
+            <p className="mb-4 text-[14px] font-semibold text-theme-gray-800">
+              <span className="text-theme-pink">Free</span> with code{" "}
+              <span className="font-bold text-theme-dark-blue">{FEATURED_COUPON.code}</span>
+            </p>
+          )}
           <ul className="flex flex-col gap-3 mb-6">
-            {features.map((feature, idx) => (
+            {(isTheme ? [...features, THEME_PACKAGE_FEATURE] : features).map((feature, idx) => (
               <li key={idx} className="text-[13px] text-theme-gray-600">
                 {feature}
               </li>
@@ -160,7 +184,7 @@ export default function ProductSidebar({ product }: Readonly<ProductSidebarProps
         </CardHeader>
         <CardContent className="pt-4 flex flex-wrap gap-2">
           {TAGS.map((tag, i) => (
-            <Link key={i} href="/modules" className="text-[12px] text-theme-gray-500 bg-white border border-theme-gray-200 hover:border-theme-gray-300 hover:text-theme-gray-900 px-3 py-1.5 rounded-sm transition-colors">
+            <Link key={i} href="/e-store" className="text-[12px] text-theme-gray-500 bg-white border border-theme-gray-200 hover:border-theme-gray-300 hover:text-theme-gray-900 px-3 py-1.5 rounded-sm transition-colors">
               {tag}
             </Link>
           ))}
@@ -169,12 +193,12 @@ export default function ProductSidebar({ product }: Readonly<ProductSidebarProps
 
       <Card>
         <CardHeader className="border-b border-theme-gray-100 pb-3">
-          <CardTitle className="text-[15px] font-semibold text-theme-gray-800">About module</CardTitle>
+          <CardTitle className="text-[15px] font-semibold text-theme-gray-800">About this {isTheme ? "theme" : "module"}</CardTitle>
         </CardHeader>
         <CardContent className="pt-4 flex flex-col gap-4">
           <div>
             <div className="text-[12px] font-semibold text-theme-gray-400">PrestaShop Version</div>
-            <div className="text-[13px] text-theme-gray-600">V1.6.0.1 - V8.2.0</div>
+            <div className="text-[13px] text-theme-gray-600">1.7 - 8.x</div>
           </div>
           <div>
             <div className="text-[12px] font-semibold text-theme-gray-400">Multishop Compatibility</div>
@@ -182,11 +206,11 @@ export default function ProductSidebar({ product }: Readonly<ProductSidebarProps
           </div>
           <div>
             <div className="text-[12px] font-semibold text-theme-gray-400">Last Update</div>
-            <div className="text-[13px] text-theme-gray-600">Dec 4, 2025</div>
+            <div className="text-[13px] text-theme-gray-600">{lastUpdate}</div>
           </div>
           <div>
             <div className="text-[12px] font-semibold text-theme-gray-400">Publication Date</div>
-            <div className="text-[13px] text-theme-gray-600">Nov 27, 2024</div>
+            <div className="text-[13px] text-theme-gray-600">{publicationDate}</div>
           </div>
         </CardContent>
       </Card>

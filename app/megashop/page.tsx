@@ -1,11 +1,16 @@
 import { Metadata } from "next";
 import CategoryClientPage from "../[category]/CategoryClientPage";
+import { FREE_THEMES_NOTE, getThemesHeading, getThemesMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "MegaShop Themes | Plazma Themes",
-  description: "Browse our collection of premium MegaShop PrestaShop templates at Plazma Themes.",
-};
+// Same page as /megashop-themes, which is the one search engines should list.
+export const metadata: Metadata = getThemesMetadata("megashop-themes");
 
 export default function MegaShopPage() {
-  return <CategoryClientPage pageTitle="MegaShop Themes" categorySlug="megashop-themes" />;
+  return (
+    <CategoryClientPage
+      pageTitle={getThemesHeading("megashop-themes")}
+      pageSubtitle={FREE_THEMES_NOTE}
+      categorySlug="megashop-themes"
+    />
+  );
 }

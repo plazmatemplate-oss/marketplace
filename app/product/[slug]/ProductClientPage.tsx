@@ -3,9 +3,15 @@
 import ProductDetailsLayout from "@/components/product/ProductDetailsLayout";
 import ProductGridSection from "@/components/common/ProductGridSection";
 import { useProductBySlug } from "@/hooks/useProducts";
+import type { Product } from "@/types/api";
 
-export default function ProductClientPage({ slug }: { slug: string }) {
-  const { data: product, isLoading, error } = useProductBySlug(slug);
+interface ProductClientPageProps {
+  slug: string;
+  initialProduct?: Product;
+}
+
+export default function ProductClientPage({ slug, initialProduct }: Readonly<ProductClientPageProps>) {
+  const { data: product, isLoading, error } = useProductBySlug(slug, initialProduct);
 
   if (isLoading) {
     return (
@@ -43,11 +49,11 @@ export default function ProductClientPage({ slug }: { slug: string }) {
       <div className="bg-white py-16 border-t border-theme-gray-100">
         <div className="container mx-auto">
           <ProductGridSection
-            title="Ultimate Price Drops on Best Deals"
+            title="Related Products"
             categoryFilter={categoryParam}
             rows={1}
             pageSize={8}
-            viewMoreLink="/prices-drop"
+            viewMoreLink={categoryParam ? `/${categoryParam}` : "/e-store"}
             isPadding={false}
           />
         </div>

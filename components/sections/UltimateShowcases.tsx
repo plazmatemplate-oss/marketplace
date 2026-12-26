@@ -135,8 +135,8 @@ export default function UltimateShowcases() {
           249+
         </h2>
         <SectionTitle
-          title="Ultimate Showcases"
-          subtitle="Discover The Pinnacle Of Presentation With Our Stunning, High-Quality Demos. Experience The Best In Design And Innovation, All In One Place."
+          title="Free PrestaShop Templates by Category"
+          subtitle="Find a free PrestaShop template for your business, from fashion and jewelry to food, furniture and electronics."
           className="mb-8"
         />
 

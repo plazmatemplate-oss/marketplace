@@ -54,7 +54,7 @@ export default function CheckoutContent() {
         <ShoppingBag className="w-16 h-16 text-theme-gray-300 mb-4" />
         <h2 className="text-xl font-bold text-theme-gray-800 mb-2">Your Cart is Empty</h2>
         <p className="text-sm text-theme-gray-500 mb-6">Add items to your cart before proceeding to checkout.</p>
-        <Link href="/modules" className="w-full">
+        <Link href="/e-store" className="w-full">
           <Button className="w-full h-11 text-sm font-bold bg-(image:--theme-background-gradiant) border-0 shadow-md">
             Explore Themes & Modules
           </Button>

@@ -3,8 +3,8 @@ import SectionTitle from '@/components/common/SectionTitle';
 
 export const metadata: Metadata = {
   title: 'Secure Payment | Plazma Themes',
-  description: 'Information about secure payments and transactions on Plazma Themes.',
-  keywords: ["secure payment", "safe transactions", "payment methods", "SSL"],
+  description: 'How payments work at Plazma Themes: an encrypted SSL connection and secure checkout with Razorpay for PrestaShop themes and modules.',
+  keywords: ["secure payment", "safe transactions", "Razorpay payment", "SSL checkout"],
   alternates: {
     canonical: "/secure-payment",
   },
@@ -27,7 +27,7 @@ export default function SecurePaymentPage() {
 
             <div className="mb-8">
               <SectionTitle 
-                title="Secure payment" 
+                title="Secure Payment" 
                 align="left" 
                 as="h1" 
                 uppercase={false} 
@@ -40,11 +40,11 @@ export default function SecurePaymentPage() {
               <section>
                 <h2 className="text-[17px] font-bold text-theme-gray-800 mb-4 flex items-center gap-2">
                   <div className="w-1 h-5 bg-(image:--theme-background-gradiant) rounded-full inline-block" />
-                  <span>Our secure payment</span>
+                  <span>Secure connection (SSL)</span>
                 </h2>
                 <div className="pl-3 border-l-2 border-theme-gray-100">
                   <p className="text-[14.5px] text-theme-gray-600 leading-relaxed">
-                    With SSL
+                    Our website uses an SSL connection, so the details you enter are encrypted while they are sent.
                   </p>
                 </div>
               </section>
@@ -52,11 +52,11 @@ export default function SecurePaymentPage() {
               <section>
                 <h2 className="text-[17px] font-bold text-theme-gray-800 mb-4 flex items-center gap-2">
                   <div className="w-1 h-5 bg-(image:--theme-background-gradiant) rounded-full inline-block" />
-                  <span>Using Visa/Mastercard/Paypal</span>
+                  <span>Payments with Razorpay</span>
                 </h2>
                 <div className="pl-3 border-l-2 border-theme-gray-100">
                   <p className="text-[14.5px] text-theme-gray-600 leading-relaxed">
-                    About this service
+                    Payments are processed by Razorpay. You enter your payment details in the Razorpay window, which shows the payment methods available to you. If a coupon makes your order free, no payment details are needed.
                   </p>
                 </div>
               </section>

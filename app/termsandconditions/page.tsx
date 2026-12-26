@@ -3,7 +3,7 @@ import SectionTitle from '@/components/common/SectionTitle';
 
 export const metadata: Metadata = {
   title: 'Terms and Conditions | Plazma Themes',
-  description: 'Terms of service and conditions for using Plazma Themes.',
+  description: 'Terms and conditions for Plazma Themes, covering theme licenses, technical support, refunds and product updates.',
   keywords: ["terms and conditions", "TOS", "terms of service", "user agreement"],
   alternates: {
     canonical: "/termsandconditions",

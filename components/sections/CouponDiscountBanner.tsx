@@ -42,7 +42,7 @@ export default function CouponDiscountBanner({
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              Get Any Plazma Theme <span className="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 bg-clip-text text-transparent">{discountText}</span>
+              Get Any PrestaShop Theme <span className="bg-gradient-to-r from-pink-400 via-rose-400 to-amber-300 bg-clip-text text-transparent">{discountText}</span>
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">

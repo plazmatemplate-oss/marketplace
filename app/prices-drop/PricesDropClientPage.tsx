@@ -58,14 +58,14 @@ export default function PricesDropClientPage() {
       <div className="page-overlap-container-tall">
         <div className="mb-8 text-center md:text-left">
           <SectionTitle
-            title="Price Drops"
+            title="All PrestaShop Themes & Modules"
             align="left"
             as="h1"
             uppercase={false}
             className="items-start! hidden md:flex"
           />
           <SectionTitle
-            title="Price Drops"
+            title="All PrestaShop Themes & Modules"
             align="center"
             as="h1"
             uppercase={false}
@@ -77,11 +77,11 @@ export default function PricesDropClientPage() {
           {isLoading ? (
             <div className="py-16 flex flex-col justify-center items-center gap-3">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
-              <span className="text-theme-gray-500 font-medium text-sm">Loading price drops...</span>
+              <span className="text-theme-gray-500 font-medium text-sm">Loading products...</span>
             </div>
           ) : products.length === 0 ? (
             <div className="py-16 text-center text-theme-gray-500 font-medium">
-              No price drop products found.
+              No products found.
             </div>
           ) : (
             <>
@@ -124,7 +124,7 @@ export default function PricesDropClientPage() {
                     Load More
                   </button>
                 ) : (
-                  <p className="text-xs text-theme-gray-400 font-medium">You&apos;ve reached the end of Price Drops</p>
+                  <p className="text-xs text-theme-gray-400 font-medium">You&apos;ve reached the end of the list</p>
                 )}
               </div>
             </>

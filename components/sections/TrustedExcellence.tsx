@@ -22,33 +22,33 @@ export default function TrustedExcellence() {
           </div>
 
           <h2 className="text-2xl md:text-[28px] font-bold text-theme-dark-blue uppercase tracking-wide mb-8">
-            Certified PrestaShop Themes & Templates – Trusted Excellence
+            PrestaShop Themes & Templates for Every Business
           </h2>
 
           <div className="max-w-5xl mx-auto space-y-5 text-[15px] text-theme-gray-500 leading-relaxed">
             <p>
-              Searching for the ideal PrestaShop theme to boost your online store&apos;s design and performance? Look no further than{" "}
-              <strong className="font-bold text-theme-gray-900">Plazma Themes</strong>, the trusted official partner for PrestaShop{" "}
+              Looking for a PrestaShop theme for your online store? Choose from{" "}
+              <strong className="font-bold text-theme-gray-900">Plazma Themes</strong> responsive PrestaShop{" "}
               <strong className="font-bold text-transparent bg-clip-text bg-(image:--theme-background-gradiant)">
-                themes and templates!
+                themes and templates.
               </strong>
             </p>
 
             <p>
-              They provide top-tier <strong className="font-bold text-theme-gray-800">e-commerce templates</strong> tailored to industries such as Mega Electronics Store, Fashion, Organic, Grocery Store, Food & Restaurant, Artcraft, Handmade, Shoes, Jewellery, Book, Autoparts & Automotive, Health & Beauty, Home Decor & Furniture, and Sports & Activities, Home Appliances.
+              We offer <strong className="font-bold text-theme-gray-800">e-commerce templates</strong> for many types of business, including fashion, shoes, jewelry, electronics, home appliances, furniture and home decor, food and restaurants, organic and grocery, health and beauty, automotive, books, arts and crafts, and sports.
             </p>
 
             <p>
-              Their commitment to quality has made them a trusted name for delivering exceptional themes and templates.
+              Every theme has a responsive design, so your store looks good on phones, tablets and computers.
             </p>
 
             <p>
-              Their <strong className="font-bold text-theme-gray-800">expert support</strong> team is always ready to help,{" "}
-              <strong className="font-bold text-theme-gray-800">providing 24/7 assistance</strong> for any challenges you might face. Trust{" "}
+              Our <strong className="font-bold text-theme-gray-800">expert support</strong> team is always ready to help,{" "}
+              <strong className="font-bold text-theme-gray-800">providing 24/7 assistance</strong> if you need help. Choose{" "}
               <strong className="font-bold text-transparent bg-clip-text bg-(image:--theme-background-gradiant)">
                 Plazma Themes
               </strong>{" "}
-              for all your PrestaShop theme needs and watch your online store thrive.
+              and find the right design for your store.
             </p>
           </div>
 

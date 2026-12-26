@@ -22,11 +22,11 @@ export default function SupportBanner() {
             />
 
             <h2 className="text-3xl md:text-[40px] font-semibold mb-4 leading-tight drop-shadow-sm">
-              The WorldClass 24/7<br />Customer Support
+              24/7 PrestaShop Theme<br />Customer Support
             </h2>
 
             <p className="text-sm md:text-[15px] mb-8 leading-relaxed max-w-xl text-white/90 drop-shadow-sm">
-              To help you with any queries or concerns, this theme includes months of dependable and helpful customer service.
+              Have a question about a theme, a module or your order? Our support team is here to help.
             </p>
 
             <Image

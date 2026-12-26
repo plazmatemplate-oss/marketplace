@@ -1,11 +1,12 @@
 import SectionTitle from '@/components/common/SectionTitle';
+import { FEATURED_COUPON } from '@/lib/coupons';
 import { Metadata } from 'next';
 import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: "About Us | Plazma Themes",
-  description: "Learn more about Plazma Themes Template, a marketplace built on trust and innovation.",
-  keywords: ["about Plazma Themes", "marketplace team", "ecommerce innovation", "PrestaShop experts"],
+  description: "Plazma Themes is a marketplace for responsive PrestaShop themes, templates and modules for fashion, food, furniture, electronics and other online stores.",
+  keywords: ["about Plazma Themes", "PrestaShop themes marketplace", "PrestaShop templates", "PrestaShop modules"],
   alternates: {
     canonical: "/about",
   },
@@ -24,10 +25,10 @@ export default function AboutPage() {
         <div className="container mx-auto">
           <div className="max-w-4xl mx-auto text-center bg-white/40 backdrop-blur-md rounded-2xl p-6 sm:p-8 lg:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/60">
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-theme-gray-800 mb-6 tracking-tight">
-              A Marketplace Built on Trust and Innovation
+              PrestaShop Themes & Modules for Every Online Store
             </h1>
             <p className="text-[15px] md:text-[16px] text-theme-gray-600 leading-relaxed max-w-3xl mx-auto">
-              At <span className="font-semibold text-primary">Plazma Themes Template</span>, we bring together diverse sellers and passionate buyers under one digital roof, creating a vibrant marketplace where quality, variety, and value come together seamlessly. Our platform is designed to connect you with unique products across categories, including Fashion, Mega Electronics Store, Sports & activities, Healthcare, Beauty & Ceramic, Food Store, Artcraft etc. all curated to meet your needs and preferences.
+              <span className="font-semibold text-primary">Plazma Themes</span> is a marketplace for PrestaShop themes, templates and modules. We offer ready-made designs for fashion, electronics, furniture, food, beauty, jewelry, automotive and many other businesses, so you can start selling with a professional design.
             </p>
           </div>
         </div>
@@ -40,7 +41,7 @@ export default function AboutPage() {
             <div className="relative lg:sticky lg:top-32 self-start">
               <Image
                 src="/images/about/about.png"
-                alt="About Plazma Themes Template"
+                alt="About Plazma Themes"
                 width={800}
                 height={600}
                 className="w-full h-auto object-contain rounded-xl"
@@ -49,12 +50,12 @@ export default function AboutPage() {
 
             <div className="flex flex-col gap-6 lg:pr-8">
               <SectionTitle
-                preTitle="Where Your Shopping Journey Begins and Opportunities Grow"
-                title="Where Possibilities Meet Convenience"
+                preTitle="About Plazma Themes"
+                title="Ready-Made Designs for Your PrestaShop Store"
                 align="left"
               />
               <p className="text-[15px] text-theme-gray-600 leading-relaxed">
-                Welcome to <span className="font-semibold text-primary">Plazma Themes Template</span>, a vibrant online destination where buyers and sellers come together to create something extraordinary. Whether you&apos;re here to shop for unique products or share your offerings with the world, Plazma Themes Template is designed to make every interaction seamless, secure, and rewarding.
+                <span className="font-semibold text-primary">Plazma Themes</span> helps store owners and developers build better PrestaShop stores. Choose a theme made for your industry, preview its live demo and customize it to match your brand.
               </p>
 
               <div className="flex flex-col gap-4 mt-2">
@@ -62,48 +63,48 @@ export default function AboutPage() {
 
                 <div className="flex items-start gap-4">
                   <div className="w-2.5 h-2.5 mt-1.5 bg-primary rotate-45 shrink-0"></div>
-                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">A Diverse Marketplace:</span> Explore a wide range of products that cater to every need and passion.</p>
+                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">PrestaShop Themes:</span> 249+ responsive designs for fashion, food, furniture, electronics, beauty and more.</p>
                 </div>
 
                 <div className="flex items-start gap-4">
                   <div className="w-2.5 h-2.5 mt-1.5 bg-primary rotate-45 shrink-0"></div>
-                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">Trusted Community:</span> Join a network of verified sellers and loyal buyers.</p>
+                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">PrestaShop Modules:</span> Add features to your store, such as Ajax search and category product sliders.</p>
                 </div>
 
                 <div className="flex items-start gap-4">
                   <div className="w-2.5 h-2.5 mt-1.5 bg-primary rotate-45 shrink-0"></div>
-                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">Effortless Experience:</span> Seamless browsing, secure transactions, and fast delivery.</p>
+                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">Live Demos:</span> See how a theme looks and works before you order it.</p>
                 </div>
               </div>
 
               <div className="mt-6">
                 <h3 className="text-[17px] font-bold text-theme-gray-800 mb-3">What Drives Us</h3>
                 <p className="text-[15px] text-theme-gray-600 leading-relaxed">
-                  We believe in connecting communities through innovation and trust. Whether you&apos;re hunting for a unique item or expanding your business reach, Plazma Themes Template is your partner in achieving your goals.
+                  A good design should not be the hard part of opening an online store. We make PrestaShop themes that look professional from the first day, so you can spend your time on your products and customers.
                 </p>
               </div>
 
               <div className="flex flex-col gap-4 mt-6">
-                <h3 className="text-[17px] font-bold text-theme-gray-800">Why Plazma Themes Template?</h3>
+                <h3 className="text-[17px] font-bold text-theme-gray-800">Why Plazma Themes?</h3>
 
                 <div className="flex items-start gap-4">
                   <div className="w-2.5 h-2.5 mt-1.5 bg-primary rotate-45 shrink-0"></div>
-                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">User-Friendly Platform:</span> Designed with you in mind for smooth navigation and transactions.</p>
+                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">Easy to Browse:</span> Themes are grouped by industry, so you can quickly find a design that fits your store.</p>
                 </div>
 
                 <div className="flex items-start gap-4">
                   <div className="w-2.5 h-2.5 mt-1.5 bg-primary rotate-45 shrink-0"></div>
-                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">Exclusive Deals:</span> Shop smarter with unbeatable prices and offers.</p>
+                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">Free Themes:</span> Get any theme 100% free with coupon code {FEATURED_COUPON.code} at checkout.</p>
                 </div>
 
                 <div className="flex items-start gap-4">
                   <div className="w-2.5 h-2.5 mt-1.5 bg-primary rotate-45 shrink-0"></div>
-                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">Exceptional Support:</span> Our dedicated team ensures your experience is smooth and satisfying.</p>
+                  <p className="text-[15px] text-theme-gray-600 leading-relaxed"><span className="font-semibold text-theme-gray-800">Helpful Support:</span> Contact our team if you have a question about a theme, a module or your order.</p>
                 </div>
               </div>
 
               <p className="text-[15px] text-theme-gray-600 leading-relaxed mt-6 italic">
-                Step into a world of possibilities with <span className="font-semibold text-primary">Plazma Themes Template</span>, where your journey of discovery and growth awaits.
+                Browse the collection and find the right PrestaShop theme for your store with <span className="font-semibold text-primary">Plazma Themes</span>.
               </p>
             </div>
           </div>
@@ -119,9 +120,9 @@ export default function AboutPage() {
                 <Image src="/images/about/Support.png" alt="Support" width={80} height={80} className="w-16 h-16 lg:w-20 lg:h-20 object-contain" />
               </div>
               <div className="flex flex-col gap-4 text-center md:text-left pt-2 lg:pt-6">
-                <h3 className="text-2xl lg:text-[26px] font-bold text-theme-gray-800">Support That Never Sleeps</h3>
+                <h3 className="text-2xl lg:text-[26px] font-bold text-theme-gray-800">Support When You Need It</h3>
                 <p className="text-[15px] lg:text-[16px] text-theme-gray-600 leading-relaxed">
-                  At <span className="font-semibold text-primary">Plazma Themes Template</span>, support isn&apos;t just a serviceâ€”it&apos;s our commitment to you. Whether you&apos;re a buyer seeking assistance or a seller with queries, our dedicated team is here to ensure a smooth and stress-free experience. With responsive communication, detailed guidance, and proactive solutions, we go the extra mile to keep you satisfied. Trust us to have your back every step of the way, because your success is our priority.
+                  Choosing or setting up a theme can raise questions. Send us a message through our contact page or by email, and our team will help you with themes, modules and orders.
                 </p>
               </div>
             </div>
@@ -131,9 +132,9 @@ export default function AboutPage() {
                 <Image src="/images/about/Customization.png" alt="Personalization" width={80} height={80} className="w-16 h-16 lg:w-20 lg:h-20 object-contain" />
               </div>
               <div className="flex flex-col gap-4 text-center md:text-left pt-2 lg:pt-6">
-                <h3 className="text-2xl lg:text-[26px] font-bold text-theme-gray-800">Personalized Perfection at Every Step</h3>
+                <h3 className="text-2xl lg:text-[26px] font-bold text-theme-gray-800">Designs You Can Make Your Own</h3>
                 <p className="text-[15px] lg:text-[16px] text-theme-gray-600 leading-relaxed">
-                  We understand that one size doesn&apos;t fit all. That&apos;s why <span className="font-semibold text-primary">Plazma Themes Template</span> offers tailored solutions to meet your unique needs. From personalized recommendations to flexible selling options, our platform adapts to suit your goals. Whether you&apos;re browsing or building your brand, customization is at the core of what we doâ€”because your individuality deserves to shine.
+                  Every store is different. Our PrestaShop themes let you adapt colors, fonts, banners and page layouts, so your store reflects your own brand and not a standard template.
                 </p>
               </div>
             </div>
@@ -143,9 +144,9 @@ export default function AboutPage() {
                 <Image src="/images/about/Innovation.png" alt="Innovation" width={80} height={80} className="w-16 h-16 lg:w-20 lg:h-20 object-contain" />
               </div>
               <div className="flex flex-col gap-4 text-center md:text-left pt-2 lg:pt-6">
-                <h3 className="text-2xl lg:text-[26px] font-bold text-theme-gray-800">Innovation at the Heart of Progress</h3>
+                <h3 className="text-2xl lg:text-[26px] font-bold text-theme-gray-800">Built for Modern Online Stores</h3>
                 <p className="text-[15px] lg:text-[16px] text-theme-gray-600 leading-relaxed">
-                  At <span className="font-semibold text-primary">Plazma Themes Template</span>, we embrace the power of innovation to shape a better shopping and selling experience. Our platform is constantly evolving with the latest technology, offering seamless navigation, secure transactions, and forward-thinking solutions. We&apos;re not just keeping up with trendsâ€”We&apos;re setting them, ensuring that you stay ahead in a world of endless possibilities.
+                  Our themes are responsive, so your store works on phones, tablets and computers. They are made for PrestaShop 1.7 and 8.x, with features such as Ajax cart, product filters and multi-language support.
                 </p>
               </div>
             </div>

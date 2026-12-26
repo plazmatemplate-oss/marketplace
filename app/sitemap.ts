@@ -1,31 +1,23 @@
 import { MetadataRoute } from 'next';
 import { getCategoriesApi, getSubcategoriesApi } from '@/services/categoryService';
+import { MODULE_CATEGORY_SLUG } from '@/lib/coupons';
 import { getProductsApi } from '@/services/productService';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://plazmathemes.com';
 
+  // Only pages people would search for: no account or checkout pages, and no second address of the same page.
   const staticPages = [
     '',
     '/about',
     '/best-sales',
-    '/cart',
-    '/checkout',
     '/contact',
     '/e-store',
-    '/estore',
     '/legal-notice',
-    '/login',
-    '/megashop',
     '/megashop-themes',
     '/modules',
-    '/order-confirmation',
-    '/order-history',
-    '/password-recovery',
     '/prices-drop',
-    '/prices-drops',
     '/privacy-policy',
-    '/registration',
     '/secure-payment',
     '/termsandconditions',
   ].map((route) => ({
@@ -58,6 +50,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (err) {
     console.error("Failed to fetch dynamic categories for sitemap:", err);
   }
+
+  // Listed above as /megashop-themes and /modules.
+  categorySlugs.delete('megashop-themes');
+  categorySlugs.delete(MODULE_CATEGORY_SLUG);
 
   const categoryPages = Array.from(categorySlugs).map((slug) => ({
     url: `${baseUrl}/${slug}`,

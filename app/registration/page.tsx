@@ -6,7 +6,7 @@ import SectionTitle from '@/components/common/SectionTitle';
 
 export const metadata: Metadata = {
   title: 'Register | Plazma Themes',
-  description: 'Create a new Plazma Themes account.',
+  description: 'Create a Plazma Themes account to order PrestaShop themes, templates and modules.',
   keywords: ["create Plazma Themes account", "register for templates", "new account", "sign up"],
   alternates: {
     canonical: "/registration",
@@ -43,7 +43,7 @@ export default function RegistrationPage() {
                   href="/login"
                   className="bg-(image:--theme-background-gradiant) text-white px-8 py-2.5 rounded-sm font-semibold text-sm hover:opacity-90 shadow-md transition-opacity inline-block"
                 >
-                  Log In Instead!
+                  Log In Instead
                 </Link>
               </div>
             </div>

@@ -6,7 +6,7 @@ import SectionTitle from '@/components/common/SectionTitle';
 
 export const metadata: Metadata = {
   title: 'Login | Plazma Themes',
-  description: 'Log in to your Plazma Themes account.',
+  description: 'Log in to your Plazma Themes account to order PrestaShop themes and modules and see your order history.',
   keywords: ["Plazma Themes login", "account sign in", "user login", "ecommerce template account"],
   alternates: {
     canonical: "/login",
@@ -29,14 +29,14 @@ export default function LoginPage() {
 
             <div className="w-full lg:w-5/12 flex flex-col gap-6 pt-4">
               <SectionTitle 
-                title="Log In to Unlock More" 
+                title="Log In to Your Account" 
                 align="left" 
                 as="h1" 
                 uppercase={false} 
                 className="items-start!" 
               />
               <p className="text-theme-gray-600 text-[14.5px] leading-relaxed max-w-lg">
-                If you don&apos;t have an account, no worries! Sign in now to get started and unlock all features.
+                Don&apos;t have an account yet? Create one to order themes and see your order history.
               </p>
               <div>
                 <Link

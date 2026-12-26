@@ -1,11 +1,15 @@
 import { Metadata } from "next";
 import CategoryClientPage from "../[category]/CategoryClientPage";
+import { FREE_THEMES_NOTE, getThemesHeading, getThemesMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "E-Store Themes | Plazma Themes",
-  description: "Browse our collection of premium E-Store PrestaShop templates at Plazma Themes.",
-};
+export const metadata: Metadata = getThemesMetadata("e-store");
 
 export default function EStoreDashPage() {
-  return <CategoryClientPage pageTitle="E-Store Themes" fetchWithoutCategory={true} />;
+  return (
+    <CategoryClientPage
+      pageTitle={getThemesHeading("e-store")}
+      pageSubtitle={FREE_THEMES_NOTE}
+      fetchWithoutCategory={true}
+    />
+  );
 }

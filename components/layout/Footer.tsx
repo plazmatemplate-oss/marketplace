@@ -26,7 +26,7 @@ const FOOTER_LINKS = [
     links: [
       { label: "Home", href: "/" },
       { label: "About Us", href: "/about" },
-      { label: "Best Sales", href: "/best-sales" },
+      { label: "Best Selling Themes", href: "/best-sales" },
     ]
   },
   {
@@ -59,7 +59,7 @@ function LogoBlock({ isMobile = false }: Readonly<{ isMobile?: boolean }>) {
         )}
       </Link>
       <p className={`text-[13px] text-theme-gray-600 leading-relaxed max-w-95 ${isMobile ? "mx-auto" : ""}`}>
-        Plazma Themes is a marketplace where you can find everything you need to create a stunning website. Explore a wide collection of high-quality themes, templates, plugins, and digital products created by talented independent developers and designers. Build, customize, and launch your own unique website with Plazma Themes.
+        Plazma Themes is a marketplace for PrestaShop themes, templates and modules. Choose a responsive design for your business, preview the live demo and launch your online store.
       </p>
       <div className={`flex items-center gap-3 text-[13px] text-theme-gray-600 ${isMobile ? "justify-center" : ""}`}>
         <Mail className="h-4 w-4 text-theme-gray-800 shrink-0" />
@@ -152,7 +152,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 md:mt-12 pt-6 border-t border-theme-gray-100 text-center">
-          <p className="text-[12px] text-theme-gray-600 font-medium">2026 © - All Copyright Reserved By plazmathemes</p>
+          <p className="text-[12px] text-theme-gray-600 font-medium">© 2026 Plazma Themes. All rights reserved.</p>
         </div>
 
       </div>

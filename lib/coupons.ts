@@ -1,7 +1,7 @@
-import type { CartItem } from "@/types/api";
+import type { CartItem, Product } from "@/types/api";
 
 // Products in this category are modules; every other category holds themes.
-const MODULE_CATEGORY_SLUG = "custom-modules";
+export const MODULE_CATEGORY_SLUG = "custom-modules";
 
 export interface Coupon {
   code: string;
@@ -50,6 +50,9 @@ export const AVAILABLE_COUPONS: Coupon[] = [
 
 // The one coupon shown in the banners and the coupon box
 export const FEATURED_COUPON = AVAILABLE_COUPONS[0];
+
+export const isThemeProduct = (product?: Product): boolean =>
+  typeof product?.category === "object" && !!product.category?.slug && product.category.slug !== MODULE_CATEGORY_SLUG;
 
 export interface CartTotals {
   subtotal: number;

@@ -6,45 +6,22 @@ import CategorySidebar from "@/components/category/CategorySidebar";
 import ProductFilters from "@/components/category/ProductFilters";
 import ProductCard from "@/components/common/ProductCard";
 import { useInfiniteProducts } from "@/hooks/useProducts";
-import { useCategories } from "@/hooks/useCategories";
 import { getImageUrl } from "@/lib/utils";
 import { Loader2 } from "lucide-react";
 
-const CATEGORY_NAMES: Record<string, string> = {
-  "multipurpose-themes": "Multipurpose Themes",
-  "electronic-computers": "Electronics & Computers",
-  "fashion-shoes": "Fashion & Shoes",
-  "food-restaurant": "Food & Restaurant",
-  "kids-Toys": "Kids & Toys",
-  "Medical-themes": "Medical Themes",
-  "beauty-health": "Beauty & health",
-  "leaf-bloom": "Leaf & Bloom",
-  "art-culture": "Art & Culture",
-  "sports-activities-travel": "Sports, Activities & Travel",
-  "drink-tobacco": "Drink & Tobacco",
-  "cars-automotive": "Cars & Automotive",
-  "holidays-gifts-flowers": "Holidays, Gifts & Flowers",
-  "education-books": "Education & Books",
-  "jewelry-accessories": "Jewelry & Accessories",
-  "animals-pets": "Animals & Pets",
-  "modules": "Multipurpose Themes",
-  "megashop": "MegaShop Themes",
-  "estore": "E-Store Themes",
-};
-
 interface CategoryClientPageProps {
   categorySlug?: string;
-  pageTitle?: string;
+  pageTitle: string;
+  pageSubtitle?: string;
   fetchWithoutCategory?: boolean;
 }
 
 export default function CategoryClientPage({
   categorySlug = "",
   pageTitle,
+  pageSubtitle,
   fetchWithoutCategory = false,
 }: Readonly<CategoryClientPageProps>) {
-  const { data: fetchedCategories } = useCategories();
-
   const queryParams = fetchWithoutCategory ? undefined : { category: categorySlug };
   const {
     data,
@@ -73,12 +50,6 @@ export default function CategoryClientPage({
     return () => observer.disconnect();
   }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  const matchedCat = categorySlug ? fetchedCategories?.find((c) => c.slug === categorySlug) : undefined;
-  const title = pageTitle || matchedCat?.name || CATEGORY_NAMES[categorySlug] || (categorySlug ? categorySlug
-    .split("-")
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ") : "Products");
-
   const products = useMemo(() => {
     if (!data?.pages) return [];
     const allProducts = data.pages.flatMap((page) => page);
@@ -96,7 +67,7 @@ export default function CategoryClientPage({
       <div className="container mx-auto">
 
         <div className="flex flex-col items-center mb-12">
-          <SectionTitle title={title} />
+          <SectionTitle as="h1" title={pageTitle} subtitle={pageSubtitle} />
         </div>
 
         <div className="flex flex-col lg:flex-row gap-8 items-start">

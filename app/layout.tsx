@@ -17,16 +17,12 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://plazmathemes.com"),
-  title: "Prestashop Themes & Templates | PlazmaThemes Marketplace",
-  description: "Prestashop Themes Marketplace by PlazmaThemes — Premium Themes & Templates with fast Performance, Mobile-ready design, easy setup and reliable support.",
-  keywords: ["PrestaShop themes", "ecommerce templates", "premium themes", "PlazmaThemes", "website templates", "online store"],
-  alternates: {
-    canonical: "/",
-  },
+  title: "Free PrestaShop Themes & Templates | Plazma Themes",
+  description: "Free PrestaShop themes and templates from Plazma Themes. Responsive designs for every kind of online store.",
+  keywords: ["free PrestaShop themes", "PrestaShop templates", "PrestaShop modules"],
+  // Each page sets its own canonical. One set here would be inherited and point pages at the home page.
+  // openGraph has no title or description so that every page shares its own.
   openGraph: {
-    title: "Prestashop Themes & Templates | PlazmaThemes Marketplace",
-    description: "Prestashop Themes Marketplace by PlazmaThemes — Premium Themes & Templates with fast Performance, Mobile-ready design, easy setup and reliable support.",
-    url: "https://plazmathemes.com",
     siteName: "PlazmaThemes",
     images: [
       {

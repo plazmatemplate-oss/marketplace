@@ -3,7 +3,7 @@ import SectionTitle from '@/components/common/SectionTitle';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Plazma Themes',
-  description: 'How we handle your data and privacy at Plazma Themes.',
+  description: 'How Plazma Themes collects, uses and protects your personal data when you use our website or order PrestaShop themes and modules.',
   keywords: ["privacy policy", "data privacy", "user data", "Plazma Themes privacy"],
   alternates: {
     canonical: "/privacy-policy",

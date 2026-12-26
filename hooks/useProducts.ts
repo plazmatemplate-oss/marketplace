@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
 import { getProductsApi, getProductByIdApi, getProductBySlugApi, getProductReviewsApi, createProductReviewApi } from "@/services/productService";
-import type { ProductQueryParams, CreateReviewPayload } from "@/types/api";
+import type { Product, ProductQueryParams, CreateReviewPayload } from "@/types/api";
 
 export const PRODUCT_KEYS = {
   all: ["products"] as const,
@@ -46,11 +46,12 @@ export function useProduct(id: string) {
   });
 }
 
-export function useProductBySlug(slug: string) {
+export function useProductBySlug(slug: string, initialData?: Product) {
   return useQuery({
     queryKey: PRODUCT_KEYS.slug(slug),
     queryFn: () => getProductBySlugApi(slug),
     enabled: !!slug,
+    initialData,
   });
 }
 
