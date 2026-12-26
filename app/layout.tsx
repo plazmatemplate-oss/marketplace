@@ -56,10 +56,10 @@ export default function RootLayout({
       suppressHydrationWarning
       className={cn("antialiased font-sans", inter.variable)}
     >
-    <head>
-        <meta name="google-adsense-account" content="ca-pub-8119333570872313" />
+      <head>
+        {/* <meta name="google-adsense-account" content="ca-pub-8119333570872313" /> */}
         <meta name="google-adsense-account" content="ca-pub-3763297443777958" />
-    </head>
+      </head>
       <body className="flex flex-col min-h-screen">
         {/* Google Tag Manager (noscript) */}
         <noscript>
@@ -87,17 +87,17 @@ export default function RootLayout({
         </Providers>
 
         {/* Google AdSense */}
-        <Script
+        {/* <Script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8119333570872313"
           crossOrigin="anonymous"
           strategy="afterInteractive"
-        />
+        /> */}
         <Script
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3763297443777958"
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
-        
+
 
         {/* Google Tag Manager */}
         <Script
